@@ -24,13 +24,9 @@
   h1{ font-size:clamp(22px,4vw,38px); text-align:center; letter-spacing:.5px;
       text-shadow:0 0 18px var(--pur); margin-bottom:10px;}
   .sub{ text-align:center; color:var(--pur-soft); margin-bottom:14px; font-size:clamp(13px,2.2vw,16px);}
-
-  /* screens */
   .screen{ display:none; }
   .screen.active{ display:block; animation:fade .5s ease; }
   @keyframes fade{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
-
-  /* buttons */
   .btn{
     display:inline-block; cursor:pointer; border:none; color:white;
     background:linear-gradient(135deg,var(--pur),#7c3aed);
@@ -41,8 +37,6 @@
   .btn:hover{ transform:translateY(-2px) scale(1.03); box-shadow:0 10px 30px rgba(168,85,247,.7);}
   .btn:active{ transform:scale(.97); }
   .center{ text-align:center; }
-
-  /* intro card */
   .card{
     background:rgba(45,27,78,.6); border:1px solid rgba(200,155,255,.35);
     border-radius:24px; padding:30px 26px; backdrop-filter:blur(6px);
@@ -52,8 +46,6 @@
   .card p{ line-height:1.7; margin:12px 0; font-size:clamp(14px,2.4vw,17px); }
   .heartbig{ font-size:60px; display:block; margin:6px 0 4px; animation:beat 1.4s ease-in-out infinite;}
   @keyframes beat{ 0%,100%{transform:scale(1);} 15%{transform:scale(1.18);} 30%{transform:scale(1);} 45%{transform:scale(1.12);} }
-
-  /* game */
   #game{ position:relative; }
   canvas{ width:100%; border-radius:20px; display:block;
     box-shadow:0 14px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(200,155,255,.3) inset; cursor:default;}
@@ -61,8 +53,6 @@
   .hud .count{ background:rgba(168,85,247,.25); border:1px solid rgba(200,155,255,.4);
     padding:8px 16px; border-radius:30px; font-weight:bold; font-size:15px;}
   .hint{ color:var(--pur-soft); font-size:13px; text-align:center; margin-top:10px; min-height:18px;}
-
-  /* note popup */
   #note{ position:absolute; inset:0; display:none; align-items:center; justify-content:center;
     background:rgba(15,5,30,.78); border-radius:20px; backdrop-filter:blur(4px); padding:20px; z-index:5;}
   #note.show{ display:flex; animation:fade .35s ease; }
@@ -74,22 +64,16 @@
   .notecard .ico{ font-size:46px; display:block; margin-bottom:10px; }
   .notecard p{ line-height:1.75; font-size:clamp(15px,2.6vw,18px); }
   .notecard .tag{ color:var(--pink); font-weight:bold; letter-spacing:1px; font-size:13px; text-transform:uppercase; margin-bottom:6px;}
-
-  /* finale */
   #finale .card{ background:linear-gradient(160deg,#3a2363,#241239); }
   .big-msg{ font-size:clamp(16px,2.8vw,19px); line-height:1.85; }
   .sig{ margin-top:18px; font-style:italic; color:var(--pink); font-size:18px;}
-
   .mute{ background:rgba(255,255,255,.1); border:1px solid rgba(200,155,255,.4); color:var(--ink);
     border-radius:30px; padding:8px 14px; cursor:pointer; font-size:14px; font-family:inherit;}
-
-  /* touch controls */
   #pad{ display:none; justify-content:center; gap:8px; margin-top:12px; }
   #pad .row{ display:flex; gap:8px; }
   #pad button{ width:58px; height:52px; font-size:22px; border-radius:14px; border:1px solid rgba(200,155,255,.4);
     background:rgba(168,85,247,.25); color:var(--ink); cursor:pointer;}
   #pad button:active{ background:rgba(168,85,247,.55); }
-
   .float-emoji{ position:fixed; bottom:-40px; font-size:24px; opacity:.5; pointer-events:none; animation:rise linear infinite;}
   @keyframes rise{ to{ transform:translateY(-110vh) rotate(40deg); opacity:0; } }
 </style>
@@ -97,7 +81,6 @@
 <body>
 <div id="wrap">
 
-  <!-- ===== INTRO ===== -->
   <section id="intro" class="screen active">
     <h1>Our Little Adventure</h1>
     <div class="sub">a tiny game made with a lot of love 💜</div>
@@ -113,7 +96,6 @@
     </div>
   </section>
 
-  <!-- ===== GAME ===== -->
   <section id="game-screen" class="screen">
     <div class="hud">
       <div class="count">💜 Memories: <span id="found">0</span> / 6</div>
@@ -121,7 +103,6 @@
     </div>
     <div id="game">
       <canvas id="cv" width="900" height="520"></canvas>
-      <!-- note popup -->
       <div id="note">
         <div class="notecard">
           <span class="ico" id="noteIco">💌</span>
@@ -143,7 +124,6 @@
     <div class="hint" id="hint">Find the glowing purple hearts… ✨</div>
   </section>
 
-  <!-- ===== FINALE ===== -->
   <section id="finale" class="screen">
     <h1>Happy 6 Months 💜</h1>
     <div class="card">
@@ -170,7 +150,6 @@
 </div>
 
 <script>
-/* ============ MEMORIES (the notes Ñiñi will find) ============ */
 const MEMORIES = [
   { ico:"📱", tag:"September 16, 2025",
     text:"The day it all started. Out of a whole internet full of people, the algorithm handed me <b>you</b>. Best 'For You' page that has ever existed. 💜" },
@@ -186,14 +165,13 @@ const MEMORIES = [
     text:"Your laugh, your good-morning texts, the way you make a boring Tuesday feel like something worth showing up for. I'm grateful for every single moment with you — you make me your special one, the happiest wifey, porcelain and boyo in the entire universe. Thank you for being mine. 💜" },
 ];
 
-/* ============ CANVAS SETUP ============ */
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
 const W = cv.width, H = cv.height;
 
 const player = { x: W/2, y: H-110, r:18, speed:3.4, face:1, wob:0 };
-let hearts = [];     // memory hearts
-let flowers = [];    // decorative
+let hearts = [];
+let flowers = [];
 let stars = [];
 let collected = 0;
 let running = false;
@@ -206,29 +184,24 @@ function setupWorld(){
   document.getElementById('found').textContent = 0;
   player.x = W/2; player.y = H-110;
 
-  // place 6 hearts spread across the world, away from edges & start
   const spots = [
     [120,110],[760,120],[450,90],
     [150,300],[770,330],[440,250]
   ];
   hearts = spots.map((s,i)=>({ x:s[0], y:s[1], got:false, mem:MEMORIES[i], bob:Math.PI*i }));
 
-  // decorative flowers along the ground
   flowers = [];
-  for(let i=0;i<14;i++) flowers.push({ x:30+i*64+ (i%2?12:0), y: H-44 + (i%3)*6, c: i%2?'#ff9ed8':'#c89bff' });
+  for(let i=0;i<14;i++) flowers.push({ x:30+i*64+(i%2?12:0), y:H-44+(i%3)*6, c:i%2?'#ff9ed8':'#c89bff' });
 
-  // twinkly stars
   stars = [];
   for(let i=0;i<60;i++) stars.push({ x:Math.random()*W, y:Math.random()*(H-120), s:Math.random()*1.8+0.4, ph:Math.random()*6 });
 }
 
-/* ============ DRAW ============ */
 function drawBg(){
   const g = ctx.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#1a0b2e'); g.addColorStop(.55,'#2d1b4e'); g.addColorStop(1,'#3a2363');
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
 
-  // stars
   stars.forEach(st=>{
     const a = 0.3+0.5*Math.abs(Math.sin(t*0.04+st.ph));
     ctx.globalAlpha=a; ctx.fillStyle='#e8d4ff';
@@ -236,18 +209,15 @@ function drawBg(){
   });
   ctx.globalAlpha=1;
 
-  // moon
   ctx.fillStyle='rgba(230,210,255,.9)';
   ctx.beginPath(); ctx.arc(W-90,80,34,0,7); ctx.fill();
   ctx.fillStyle='#2d1b4e';
   ctx.beginPath(); ctx.arc(W-78,72,30,0,7); ctx.fill();
 
-  // ground
   ctx.fillStyle='#4a2b7a';
   ctx.beginPath();
   ctx.moveTo(0,H-50); ctx.quadraticCurveTo(W/2,H-72,W,H-50); ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.fill();
 
-  // flowers
   flowers.forEach(f=>{
     ctx.strokeStyle='#6b4ba0'; ctx.lineWidth=2;
     ctx.beginPath(); ctx.moveTo(f.x,f.y+16); ctx.lineTo(f.x,f.y+2); ctx.stroke();
@@ -270,28 +240,21 @@ function drawHeart(x,y,size,color,glow){
 }
 
 function drawPlayer(){
-  const x=player.x, y=player.y + Math.sin(player.wob)*2;
-  // shadow
+  const x=player.x, y=player.y+Math.sin(player.wob)*2;
   ctx.fillStyle='rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(x,y+22,16,5,0,0,7); ctx.fill();
-  // body (little round purple buddy)
   const g=ctx.createRadialGradient(x-5,y-6,4,x,y,22);
   g.addColorStop(0,'#e9d2ff'); g.addColorStop(1,'#a855f7');
   ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,18,0,7); ctx.fill();
-  // little ears
   ctx.fillStyle='#a855f7';
   ctx.beginPath(); ctx.arc(x-11,y-14,5,0,7); ctx.arc(x+11,y-14,5,0,7); ctx.fill();
-  // eyes (look toward facing dir)
   const dx=player.face*3;
   ctx.fillStyle='#2a1442';
   ctx.beginPath(); ctx.arc(x-6+dx,y-2,2.6,0,7); ctx.arc(x+6+dx,y-2,2.6,0,7); ctx.fill();
-  // blush
   ctx.fillStyle='rgba(255,158,216,.7)';
   ctx.beginPath(); ctx.arc(x-9,y+5,3,0,7); ctx.arc(x+9,y+5,3,0,7); ctx.fill();
-  // smile
   ctx.strokeStyle='#2a1442'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(x+dx,y+3,4,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
 }
 
-/* ============ LOOP ============ */
 function update(){
   let mx=0,my=0;
   if(keys['ArrowLeft']||keys['a']) mx-=1;
@@ -300,19 +263,17 @@ function update(){
   if(keys['ArrowDown']||keys['s']) my+=1;
   if(mx||my){
     const len=Math.hypot(mx,my);
-    player.x += (mx/len)*player.speed;
-    player.y += (my/len)*player.speed;
-    if(mx) player.face = mx>0?1:-1;
-    player.wob += 0.3;
-  } else { player.wob = 0; }
-  // bounds
+    player.x+=(mx/len)*player.speed;
+    player.y+=(my/len)*player.speed;
+    if(mx) player.face=mx>0?1:-1;
+    player.wob+=0.3;
+  } else { player.wob=0; }
   player.x=Math.max(22,Math.min(W-22,player.x));
   player.y=Math.max(40,Math.min(H-70,player.y));
 
-  // collision with hearts
   hearts.forEach(h=>{
     if(h.got) return;
-    if(Math.hypot(h.x-player.x,h.y-player.y) < 34){
+    if(Math.hypot(h.x-player.x,h.y-player.y)<34){
       h.got=true; collected++;
       document.getElementById('found').textContent=collected;
       ping();
@@ -324,13 +285,11 @@ function update(){
 function render(){
   t++;
   drawBg();
-  // hearts
   hearts.forEach(h=>{
     if(h.got) return;
     const bob=Math.sin(t*0.05+h.bob)*4;
     const glow=12+6*Math.sin(t*0.08+h.bob);
-    drawHeart(h.x, h.y+bob, 26, '#d9b6ff', glow);
-    // sparkle ring
+    drawHeart(h.x,h.y+bob,26,'#d9b6ff',glow);
     ctx.globalAlpha=.5; ctx.strokeStyle='#ff9ed8'; ctx.lineWidth=1;
     ctx.beginPath(); ctx.arc(h.x,h.y+bob,18+Math.sin(t*0.1+h.bob)*2,0,7); ctx.stroke();
     ctx.globalAlpha=1;
@@ -344,7 +303,6 @@ function loop(){
   requestAnimationFrame(loop);
 }
 
-/* ============ NOTES ============ */
 function openNote(mem){
   running=false;
   document.getElementById('noteIco').textContent=mem.ico;
@@ -355,12 +313,11 @@ function openNote(mem){
 function closeNote(){
   document.getElementById('note').classList.remove('show');
   if(collected>=6){ setTimeout(showFinale,300); return; }
-  document.getElementById('hint').textContent =
+  document.getElementById('hint').textContent=
     `${6-collected} ${6-collected===1?'memory':'memories'} left to find… ✨`;
   running=true; loop();
 }
 
-/* ============ SCREENS ============ */
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -378,14 +335,12 @@ function showFinale(){
 }
 function replay(){ startGame(); document.getElementById('hint').textContent='Find the glowing purple hearts… ✨'; }
 
-/* ============ INPUT ============ */
 window.addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) e.preventDefault();
   keys[e.key]=true;
 });
 window.addEventListener('keyup',e=>{ keys[e.key]=false; });
 
-// touch pad
 document.querySelectorAll('#pad button').forEach(b=>{
   const map={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};
   const k=map[b.dataset.k];
@@ -395,16 +350,15 @@ document.querySelectorAll('#pad button').forEach(b=>{
   b.addEventListener('mousedown',on); b.addEventListener('mouseup',off); b.addEventListener('mouseleave',off);
 });
 
-/* ============ SOUND (gentle, no files) ============ */
 let muted=false, audio=null;
 function toggleMute(){
   muted=!muted;
-  document.getElementById('muteBtn').textContent = muted?'🔇 Muted':'🔊 Sound';
+  document.getElementById('muteBtn').textContent=muted?'🔇 Muted':'🔊 Sound';
 }
 function ping(){
   if(muted) return;
   try{
-    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
     const o=audio.createOscillator(), g=audio.createGain();
     o.type='sine'; o.frequency.setValueAtTime(660,audio.currentTime);
     o.frequency.exponentialRampToValueAtTime(990,audio.currentTime+.12);
@@ -414,7 +368,6 @@ function ping(){
   }catch(e){}
 }
 
-/* ============ FINALE CONFETTI ============ */
 function confettiHearts(){
   const emojis=['💜','💗','💜','✨','💕','💜'];
   for(let i=0;i<28;i++){
